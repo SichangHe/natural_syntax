@@ -62,13 +62,17 @@ export function tokenMap(update = {}) {
     return { ok: true, value };
 }
 
+/** `words` worth highlighting: drop low-score, punctuation-only, and unmapped ones. */
+export function highlightableWords(words, map) {
+    return words.filter(({ word, score, tag }) => score > TOKEN_SCORE_THRESHOLD && map[tag]
+        && /[^!-\/:-@\[-`{-~]/.test(word));
+}
+
 /**
  * LSP semantic token data for `words` predicted from `text`, positions in UTF-16 units.
- * Drop low-score, punctuation-only, and unmapped words.
  */
 export function semanticTokens(text, words, map) {
-    const kept = words.filter(({ word, score, tag }) => score > TOKEN_SCORE_THRESHOLD && map[tag]
-        && /[^!-\/:-@\[-`{-~]/.test(word));
+    const kept = highlightableWords(words, map);
     const data = [];
     let [i_word, i_code_point, i_unit, line, column, prev_line, prev_column] = [0, 0, 0, 0, 0, 0, 0];
     for (const char of text) {

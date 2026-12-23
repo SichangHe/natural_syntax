@@ -4,14 +4,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Natural Syntax</title>
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="./highlight.css">
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; font: 1.15rem/1.65 system-ui, sans-serif; }
+  #text { min-height: 12rem; padding: 1rem; border: 1px solid GrayText; border-radius: .4rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<script type="importmap">
+  { "imports": { "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.1" } }
+</script>
 <h1>Natural Syntax</h1>
-<p>Tag English words with their parts of speech. The first use downloads the model.</p>
-<form>
-  <label for="text">English text</label><br>
-  <textarea id="text" rows="5" cols="60">The quick brown fox jumps over the lazy dog.</textarea><br>
-  <button disabled>Tag text</button>
-</form>
-<p id="status" role="status">Loading model…</p>
-<pre id="result"></pre>
-<script type="module" src="/browser.js"></script>
+<p>Type or paste English below. It is colored on your machine.</p>
+<div id="text" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="English text" spellcheck="false">The old man quietly told us three stories, and we never forgot them.
+
+She had been walking along the river for hours when the brightest star finally appeared above the hills.</div>
+<p id="status" role="status">Loading the model, about 100 MB the first time…</p>
+<p id="legend"><span>dog</span> noun · <span>she</span> pronoun · <span>run</span> verb · <span>quick</span> adjective · <span>slowly</span> adverb · <span>and</span> conjunction, modal, question word · <span>three</span> number · <span>the</span> determiner, preposition</p>
+<script type="module" src="./browser.js"></script>
 </html>

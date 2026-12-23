@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "exports": {
     ".": "./natural_syntax_js/index.js",
+    "./highlight": "./natural_syntax_js/highlight.js",
     "./browser": "./natural_syntax_js/browser.js"
   },
   "publish": {

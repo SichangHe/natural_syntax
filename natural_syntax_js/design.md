@@ -19,6 +19,13 @@ tag English text without compiling Rust
   - successful operations return `{ok: true, value}`
 - dispose the ONNX session when finished
 
+page highlighting `highlight.js`
+- CSS Custom Highlight API: one highlight per token type, no DOM changes, so editing keeps the cursor
+- same tag → token type map and word filter as the language server; modifiers are ignored
+- a word may span several text nodes, e.g. partly bold
+- each call replaces all earlier highlights
+- `browser.js` tags once at a time; edits meanwhile cause one more pass on the latest text
+
 language server `server.js`
 - JSON-RPC over stdio written directly; no LSP library
 - full-text sync; `textDocument/semanticTokens/full` only
@@ -32,7 +39,7 @@ language server `server.js`
 - model load failure exits with status 1
 
 validation
-- `browser.html` and `browser.js` provide a Vite-served browser application
+- `browser.html` and `browser.js` are the page to try; any static server works, the import map loads Transformers.js from a CDN
 - `test-browser.js` runs that application in Chromium and checks actual WebAssembly inference
 - `test.js` runs the actual pinned graph
 - check familiar English tags, punctuation, multi-subword words, Unicode source spans, and text beyond one model window

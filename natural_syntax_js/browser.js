@@ -1,18 +1,30 @@
 import { createPOSModel } from './index.js';
+import { highlight } from './highlight.js';
 
-const form = document.querySelector('form');
-const button = document.querySelector('button');
+const text = document.querySelector('#text');
 const status = document.querySelector('#status');
-const output = document.querySelector('#result');
+const LEGEND_TYPES = ['parameter', 'property', 'function', 'type', 'enumMember', 'keyword', 'number', 'string'];
+let [busy, stale] = [true, false];
+
+/** Color the latest text; edits made while tagging cause one more pass. */
+async function refresh() {
+    if (busy) { stale = true; return; }
+    busy = true;
+    do {
+        stale = false;
+        const result = await highlight([text], loaded.value);
+        document.querySelectorAll('#legend span').forEach((span, i) => {
+            const range = new Range();
+            range.selectNodeContents(span);
+            CSS.highlights?.get(`natural-syntax-${LEGEND_TYPES[i]}`)?.add(range);
+        });
+        status.textContent = result.ok ? `${result.value} words colored` : result.error;
+    } while (stale);
+    busy = false;
+}
+
+text.addEventListener('input', refresh);
 const loaded = await createPOSModel();
-status.textContent = loaded.ok ? 'Ready' : loaded.error;
-button.disabled = !loaded.ok;
-form.addEventListener('submit', async event => {
-    event.preventDefault();
-    button.disabled = true;
-    status.textContent = 'Tagging…';
-    const result = await loaded.value.predict(document.querySelector('#text').value);
-    output.textContent = result.ok ? JSON.stringify(result.value, null, 2) : '';
-    status.textContent = result.ok ? 'Ready' : result.error;
-    button.disabled = false;
-});
+busy = false;
+if (loaded.ok) await refresh();
+else status.textContent = loaded.error;

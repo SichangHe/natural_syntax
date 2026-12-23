@@ -1,0 +1,8 @@
+::highlight(natural-syntax-parameter) { color: light-dark(#0b57a4, #8ec5ff); }
+::highlight(natural-syntax-property) { color: light-dark(#00707a, #5fd4d6); }
+::highlight(natural-syntax-function), ::highlight(natural-syntax-method) { color: light-dark(#b3261e, #ff9a8f); }
+::highlight(natural-syntax-type), ::highlight(natural-syntax-struct), ::highlight(natural-syntax-interface) { color: light-dark(#25702b, #8fd694); }
+::highlight(natural-syntax-enumMember) { color: light-dark(#8a5300, #f0bd6a); }
+::highlight(natural-syntax-keyword), ::highlight(natural-syntax-operator) { color: light-dark(#7b2fa8, #d9a3f5); }
+::highlight(natural-syntax-number) { color: light-dark(#a3226e, #ff9ccf); }
+::highlight(natural-syntax-string), ::highlight(natural-syntax-comment) { color: light-dark(#6b6b6b, #9a9a9a); }
