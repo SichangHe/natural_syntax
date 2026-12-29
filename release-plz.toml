@@ -1,4 +1,4 @@
-# 🧑 "Handle the routed notification: ... Run failed: Release-plz - main (81c14f6)"
+# The release workflow must pass on main.
 # Published libtorch baselines cannot build with current dependencies.
 # The ONNX migration declares its API break with a `feat!` commit.
 [workspace]

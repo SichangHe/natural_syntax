@@ -33,7 +33,7 @@ const CLS_ID: i64 = 101;
 const SEP_ID: i64 = 102;
 
 /// Part-of-speech tagging model.
-// 🧑 “fix natural_syntax_ls. It’s currently hard to install.”
+// Must install without external native libraries such as libtorch.
 pub struct POSModel {
     tokenizer: Tokenizer,
     model: Arc<TypedRunnableModel>,

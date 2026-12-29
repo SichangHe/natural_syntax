@@ -4,7 +4,7 @@ export const MODEL_REPO = 'onnx-community/mobilebert-finetuned-pos-ONNX';
 export const MODEL_REVISION = '5b7653c4e2078ca6e6a7fd099c1f558eb066315b';
 const WORDS = /\[(?:MASK|CLS|SEP|UNK|PAD)\]|[\p{P}\p{Script=Han}\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]|[^\s\p{P}\p{Script=Han}\x21-\x2f\x3a-\x40\x5b-\x60\x7b-\x7e]+/gu;
 
-// 🧑 “the JS version should run in the browser instead of node”
+// Must run in browsers, not only in Node.js.
 /** Load the pinned model. Returns `{ok: true, value}` or `{ok: false, error}`. */
 export async function createPOSModel({ cache_dir, local_files_only = false } = {}) {
     try {

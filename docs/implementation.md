@@ -2,7 +2,7 @@
 (authored by agents unless marked 🧑)
 
 - goal
-  - 🧑 “fix natural_syntax_ls. It’s currently hard to install. And make a JS version of the idea.”
+  - the server installs with one command, without external native libraries; a JavaScript version offers the same highlighting
 - Rust model
   - `tract-onnx` runs MobileBERT without external libtorch libraries
   - Hugging Face files are downloaded once and cached

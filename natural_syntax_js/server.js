@@ -2,7 +2,6 @@
 import { createPOSModel } from './index.js';
 import { semanticTokens, tokenMap, TOKEN_MODIFIERS, TOKEN_TYPES } from './tokens.js';
 
-// 🧑 “And make a JS version of the idea.”
 /**
  * Language server over stdio that highlights parts of speech with semantic tokens.
  * Same LSP surface as the Rust `natural-syntax-ls`.
